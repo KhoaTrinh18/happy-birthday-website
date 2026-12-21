@@ -923,7 +923,7 @@
           item.swayPhase += item.swaySpeed * speedScale * dt;
 
           if (item.y > viewportH + 40) {
-            item.y = -item.height - 24 - Math.random() * 90;
+            item.y = -item.height - 16 - Math.random() * 48;
             item.lanePct = Math.min(
               93,
               Math.max(7, item.baseLanePct + (Math.random() - 0.5) * 4),
@@ -1053,21 +1053,21 @@
         bucket === "desktop"
           ? {
               far: {
-                lanes: [12, 29, 48, 67, 86],
+                lanes: [8, 52, 22, 74, 38, 88, 16, 64],
                 widthRange: [104, 126],
                 speedRange: [28, 38],
                 swayRange: [10, 18],
                 opacity: 0.62,
               },
               mid: {
-                lanes: [18, 38, 62, 82],
+                lanes: [14, 78, 34, 90, 50, 24, 66],
                 widthRange: [132, 162],
                 speedRange: [44, 58],
                 swayRange: [14, 24],
                 opacity: 0.86,
               },
               near: {
-                lanes: [6, 15, 85, 94],
+                lanes: [6, 94, 15, 85, 9, 91],
                 widthRange: [156, 184],
                 speedRange: [62, 78],
                 swayRange: [12, 20],
@@ -1077,21 +1077,21 @@
           : bucket === "tablet"
             ? {
                 far: {
-                  lanes: [14, 38, 62, 86],
+                  lanes: [10, 56, 26, 82, 42, 70],
                   widthRange: [94, 114],
                   speedRange: [26, 36],
                   swayRange: [8, 14],
                   opacity: 0.6,
                 },
                 mid: {
-                  lanes: [12, 46, 84],
+                  lanes: [14, 84, 36, 66, 50],
                   widthRange: [120, 142],
                   speedRange: [40, 52],
                   swayRange: [10, 18],
                   opacity: 0.85,
                 },
                 near: {
-                  lanes: [8, 20, 80, 92],
+                  lanes: [8, 92, 18, 82, 12],
                   widthRange: [132, 156],
                   speedRange: [54, 68],
                   swayRange: [10, 16],
@@ -1100,21 +1100,21 @@
               }
             : {
                 far: {
-                  lanes: [18, 52, 84],
+                  lanes: [14, 62, 34, 86, 50],
                   widthRange: [84, 100],
                   speedRange: [24, 34],
                   swayRange: [6, 12],
                   opacity: 0.56,
                 },
                 mid: {
-                  lanes: [22, 78, 50],
+                  lanes: [18, 82, 44, 66],
                   widthRange: [102, 120],
                   speedRange: [38, 50],
                   swayRange: [8, 14],
                   opacity: 0.8,
                 },
                 near: {
-                  lanes: [14, 86, 18, 82],
+                  lanes: [12, 88, 20, 80, 14],
                   widthRange: [114, 132],
                   speedRange: [50, 64],
                   swayRange: [7, 13],

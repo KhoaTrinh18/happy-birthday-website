@@ -24,9 +24,9 @@ window.BIRTHDAY_CONFIG = {
     paragraphs: [
       "Chúc mừng sinh nhật yêu dấu đáng yêu của anh. Anh chúc em tuổi mới luôn luôn vui vẻ, khỏe mạnh và hạnh phúc bên gia đình.",
       "Chúc em sự nghiệp sẽ ngày càng phát triển và thành công. Anh cũng biết thời gian qua em có suy nghĩ nhiều về công việc của mình. Nhưng em đừng lo, dù em chọn công việc như nào, thì anh vẫn luôn bên cạnh và hỗ trợ em (nếu có thể).",
-      "Anh chúc em tìm được công việc yêu thích (và lương cao) của mình. Dù thế nào đi nữa, anh chỉ mong em luôn luôn bình an, dồi dào sức khỏe và hạnh phúc trong cuộc sống. Anh yêu em nhiều!!!",
+      "Anh chúc em tìm được công việc yêu thích (và lương cao) của mình. Dù thế nào đi nữa, anh chỉ mong em luôn luôn bình an, dồi dào sức khỏe và hạnh phúc trong cuộc sống. Anh yêu em nhiều ❤️",
     ],
-    signOff: "Thương em nhiều,",
+    signOff: "Người yêu em",
     senderName: "Khoa khấu khỉnh",
     nextButtonText: "Mở điều bất ngờ tiếp theo ✨",
     skipButtonText: "Hiện toàn bộ",
@@ -73,5 +73,7 @@ window.BIRTHDAY_CONFIG = {
     { src: "assets/photos/photo-15.jpg" },
     { src: "assets/photos/photo-16.jpg" },
     { src: "assets/photos/photo-17.jpg" },
+    { src: "assets/photos/photo-18.jpg" },
+    { src: "assets/photos/photo-19.jpg" },
   ],
 };
