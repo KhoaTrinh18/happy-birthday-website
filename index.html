@@ -1,0 +1,942 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#FCE9EF" />
+    <title>Chúc Mừng Sinh Nhật ✨</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23FCE4EC'/%3E%3Cpath d='M32 49 C32 49 12 36 12 23 C12 15 19 11 25 14 C28 16 31 19 32 22 C33 19 36 16 39 14 C45 11 52 15 52 23 C52 36 32 49 32 49 Z' fill='%23E27D9B'/%3E%3C/svg%3E"
+    />
+
+    <!-- Google Fonts hỗ trợ đầy đủ tiếng Việt có dấu -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Dancing+Script:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="style.css?v=20261221" />
+  </head>
+
+  <body>
+    <!-- Lớp bokeh / cánh hoa nền dịu nhẹ -->
+    <div id="ambient-layer" class="ambient-layer" aria-hidden="true"></div>
+
+    <!-- Canvas pháo giấy 60fps -->
+    <canvas
+      id="confetti-canvas"
+      class="confetti-canvas"
+      aria-hidden="true"
+    ></canvas>
+
+    <!-- ==================== MÀN HÌNH 1: HỘP QUÀ CHỜ MỞ ==================== -->
+    <section
+      id="screen-gift"
+      class="screen screen-gift is-active"
+      aria-label="Hộp quà sinh nhật"
+    >
+      <div class="gift-stage">
+        <span id="gift-date" class="date-badge">20/12</span>
+
+        <button
+          id="gift-trigger"
+          class="gift-trigger"
+          type="button"
+          aria-label="Chạm để mở hộp quà sinh nhật"
+        >
+          <span class="gift-aura" aria-hidden="true"></span>
+          <span class="gift-burst" aria-hidden="true"></span>
+
+          <!-- Ngôi sao & cánh hoa lơ lửng quanh hộp quà -->
+          <span class="gift-orbit" aria-hidden="true">
+            <span class="sparkle sparkle--1"></span>
+            <span class="sparkle sparkle--2"></span>
+            <span class="sparkle sparkle--3"></span>
+            <span class="sparkle sparkle--4"></span>
+            <svg
+              class="gift-petal gift-petal--1"
+              viewBox="0 0 28 28"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M14 2 C22 6 26 16 18 24 C14 27 8 24 6 19 C3 12 7 5 14 2 Z"
+                fill="#F6B4C7"
+                opacity="0.72"
+              />
+              <path
+                d="M14 5 C17 10 17 17 13 22"
+                fill="none"
+                stroke="#FFF4F7"
+                stroke-width="1.2"
+                opacity="0.65"
+                stroke-linecap="round"
+              />
+            </svg>
+            <svg
+              class="gift-petal gift-petal--2"
+              viewBox="0 0 28 28"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M14 2 C22 6 26 16 18 24 C14 27 8 24 6 19 C3 12 7 5 14 2 Z"
+                fill="#F9CDD9"
+                opacity="0.78"
+              />
+              <path
+                d="M14 5 C17 10 17 17 13 22"
+                fill="none"
+                stroke="#FFF9FB"
+                stroke-width="1.2"
+                opacity="0.7"
+                stroke-linecap="round"
+              />
+            </svg>
+          </span>
+
+          <!-- Bệ ánh sáng kem & bóng tiếp xúc dưới hộp quà -->
+          <span class="gift-pedestal" aria-hidden="true">
+            <span class="gift-pedestal-ring"></span>
+            <span class="gift-pedestal-shadow"></span>
+          </span>
+
+          <!-- Hộp quà 3D isometric nhiều lớp (nắp tách riêng để hé & bật mở mượt mà) -->
+          <span class="gift-box-wrap" aria-hidden="true">
+            <!-- Thân hộp 3D -->
+            <svg
+              class="gift-base-svg"
+              viewBox="0 0 320 320"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <defs>
+                <linearGradient id="boxLeftGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#FFF8F9" />
+                  <stop offset="55%" stop-color="#FCE4EC" />
+                  <stop offset="100%" stop-color="#F2BDCF" />
+                </linearGradient>
+                <linearGradient id="boxRightGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#F4C2D3" />
+                  <stop offset="60%" stop-color="#E8A2BA" />
+                  <stop offset="100%" stop-color="#D683A0" />
+                </linearGradient>
+                <linearGradient id="cavityGlow" x1="0" y1="1" x2="0" y2="0">
+                  <stop offset="0%" stop-color="#FFE8BA" />
+                  <stop offset="55%" stop-color="#F9C6D3" />
+                  <stop offset="100%" stop-color="#D97E9C" />
+                </linearGradient>
+                <linearGradient id="cavityWallL" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#C96A8A" />
+                  <stop offset="100%" stop-color="#EFA8BC" />
+                </linearGradient>
+                <linearGradient id="cavityWallR" x1="1" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#B85678" />
+                  <stop offset="100%" stop-color="#E28FA9" />
+                </linearGradient>
+                <linearGradient id="ribLeftGrad" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#D46688" />
+                  <stop offset="45%" stop-color="#EA90AB" />
+                  <stop offset="100%" stop-color="#C25174" />
+                </linearGradient>
+                <linearGradient id="ribRightGrad" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#B94B6F" />
+                  <stop offset="48%" stop-color="#D46A8B" />
+                  <stop offset="100%" stop-color="#A63E60" />
+                </linearGradient>
+                <linearGradient id="goldTrim" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#FBE1B2" />
+                  <stop offset="50%" stop-color="#DFAC6A" />
+                  <stop offset="100%" stop-color="#F5D39A" />
+                </linearGradient>
+              </defs>
+
+              <!-- Khoang hộp rỗng phát sáng ấm khi nắp hé mở -->
+              <polygon
+                points="160,122 248,166 160,210 72,166"
+                fill="url(#cavityGlow)"
+              />
+              <polygon
+                points="72,166 160,122 160,164"
+                fill="url(#cavityWallL)"
+                opacity="0.55"
+              />
+              <polygon
+                points="160,122 248,166 160,164"
+                fill="url(#cavityWallR)"
+                opacity="0.55"
+              />
+
+              <!-- Mặt trái (mặt sáng chính) -->
+              <polygon
+                points="72,166 160,210 160,286 72,242"
+                fill="url(#boxLeftGrad)"
+                stroke="#F2B3C6"
+                stroke-width="1.2"
+                stroke-linejoin="round"
+              />
+              <!-- Mặt phải (mặt đổ bóng 3D) -->
+              <polygon
+                points="160,210 248,166 248,242 160,286"
+                fill="url(#boxRightGrad)"
+                stroke="#D98BA5"
+                stroke-width="1.2"
+                stroke-linejoin="round"
+              />
+
+              <!-- Chấm bi ánh nhũ vàng nhạt sang trọng -->
+              <g fill="#E4B574" opacity="0.28">
+                <circle cx="88" cy="204" r="2.2" />
+                <circle cx="144" cy="236" r="2.4" />
+                <circle cx="92" cy="234" r="1.8" />
+                <circle cx="142" cy="264" r="2.1" />
+                <circle cx="176" cy="234" r="2" />
+                <circle cx="232" cy="204" r="2.2" />
+                <circle cx="178" cy="262" r="1.8" />
+                <circle cx="228" cy="232" r="2.1" />
+              </g>
+
+              <!-- Ruy băng lụa satin dọc mặt trái + viền vàng -->
+              <polygon
+                points="105,182.5 127,193.5 127,269.5 105,258.5"
+                fill="url(#ribLeftGrad)"
+              />
+              <line
+                x1="105"
+                y1="182.5"
+                x2="105"
+                y2="258.5"
+                stroke="url(#goldTrim)"
+                stroke-width="1.6"
+              />
+              <line
+                x1="127"
+                y1="193.5"
+                x2="127"
+                y2="269.5"
+                stroke="url(#goldTrim)"
+                stroke-width="1.6"
+              />
+              <line
+                x1="112"
+                y1="186"
+                x2="112"
+                y2="262"
+                stroke="#FFF4F7"
+                stroke-width="1.8"
+                opacity="0.32"
+              />
+
+              <!-- Ruy băng lụa satin dọc mặt phải + viền vàng -->
+              <polygon
+                points="193,193.5 215,182.5 215,258.5 193,269.5"
+                fill="url(#ribRightGrad)"
+              />
+              <line
+                x1="193"
+                y1="193.5"
+                x2="193"
+                y2="269.5"
+                stroke="url(#goldTrim)"
+                stroke-width="1.5"
+                opacity="0.88"
+              />
+              <line
+                x1="215"
+                y1="182.5"
+                x2="215"
+                y2="258.5"
+                stroke="url(#goldTrim)"
+                stroke-width="1.5"
+                opacity="0.88"
+              />
+              <line
+                x1="201"
+                y1="189.5"
+                x2="201"
+                y2="265.5"
+                stroke="#FFEBF0"
+                stroke-width="1.6"
+                opacity="0.24"
+              />
+
+              <!-- Bóng mềm do nắp hộp đổ xuống thân -->
+              <polygon
+                points="72,166 160,210 160,226 72,182"
+                fill="#9E3B5D"
+                opacity="0.16"
+              />
+              <polygon
+                points="160,210 248,166 248,182 160,226"
+                fill="#8C3152"
+                opacity="0.2"
+              />
+
+              <!-- Cạnh sống sáng ở góc trước 3D -->
+              <line
+                x1="160"
+                y1="210"
+                x2="160"
+                y2="286"
+                stroke="#FFF6F8"
+                stroke-width="1.8"
+                opacity="0.65"
+              />
+            </svg>
+
+            <!-- Luồng sáng ấm & tim/sao bay vọt ra từ trong hộp -->
+            <span class="gift-magic-layer">
+              <!-- Chùm sáng volumetric SVG bám khít đúng khe V phía trên của hộp 3D -->
+              <svg
+                class="gift-inner-glow"
+                viewBox="0 0 320 320"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <defs>
+                  <linearGradient id="peekBeamMain" x1="0" y1="1" x2="0" y2="0">
+                    <stop
+                      offset="0%"
+                      stop-color="#FFFDF4"
+                      stop-opacity="0.78"
+                    />
+                    <stop
+                      offset="36%"
+                      stop-color="#FDE6C4"
+                      stop-opacity="0.34"
+                    />
+                    <stop
+                      offset="72%"
+                      stop-color="#FADADD"
+                      stop-opacity="0.08"
+                    />
+                    <stop offset="100%" stop-color="#FFFDF4" stop-opacity="0" />
+                  </linearGradient>
+                  <linearGradient id="peekRay" x1="0" y1="1" x2="0" y2="0">
+                    <stop
+                      offset="0%"
+                      stop-color="#FFFFFF"
+                      stop-opacity="0.52"
+                    />
+                    <stop
+                      offset="48%"
+                      stop-color="#FDE8C8"
+                      stop-opacity="0.16"
+                    />
+                    <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+                  </linearGradient>
+                  <linearGradient id="peekRim" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stop-color="#FDE8C8" />
+                    <stop offset="50%" stop-color="#FFFFFF" />
+                    <stop offset="100%" stop-color="#FDE8C8" />
+                  </linearGradient>
+                </defs>
+
+                <!-- Khối ánh sáng nền loe lên từ đúng mép trong hộp -->
+                <polygon
+                  points="72,166 160,210 248,166 276,66 44,66"
+                  fill="url(#peekBeamMain)"
+                />
+
+                <!-- 3 tia sáng mỏng thanh lịch tỏa lên -->
+                <polygon
+                  points="104,174 134,189 114,72 68,72"
+                  fill="url(#peekRay)"
+                  opacity="0.62"
+                />
+                <polygon
+                  points="142,190 178,190 184,56 136,56"
+                  fill="url(#peekRay)"
+                  opacity="0.78"
+                />
+                <polygon
+                  points="182,184 216,170 250,72 206,72"
+                  fill="url(#peekRay)"
+                  opacity="0.56"
+                />
+
+                <!-- Đường viền sáng ấm ngay cạnh trong miệng hộp -->
+                <path
+                  d="M74 166 L160 209 L246 166"
+                  fill="none"
+                  stroke="url(#peekRim)"
+                  stroke-width="2.2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  opacity="0.9"
+                />
+
+                <!-- Bụi sao li ti bay trong luồng sáng -->
+                <g fill="#FFFDF8">
+                  <circle cx="122" cy="146" r="1.9" opacity="0.88" />
+                  <circle cx="164" cy="134" r="2.1" opacity="0.92" />
+                  <circle cx="198" cy="152" r="1.7" opacity="0.8" />
+                  <circle cx="144" cy="116" r="1.5" opacity="0.72" />
+                  <circle cx="182" cy="122" r="1.4" opacity="0.68" />
+                  <path
+                    d="M158 148 L160 154 L166 156 L160 158 L158 164 L156 158 L150 156 L156 154 Z"
+                    opacity="0.9"
+                  />
+                </g>
+              </svg>
+              <span class="gift-pop-particles">
+                <span class="pop-item pop-item--1">♥</span>
+                <span class="pop-item pop-item--2">✦</span>
+                <span class="pop-item pop-item--3">♥</span>
+                <span class="pop-item pop-item--4">✦</span>
+                <span class="pop-item pop-item--5">♥</span>
+              </span>
+            </span>
+
+            <!-- Nắp hộp 3D & nơ lụa nhiều lớp -->
+            <svg
+              class="gift-lid-svg"
+              viewBox="0 0 320 320"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <defs>
+                <linearGradient id="lidTop3D" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#FFFDFC" />
+                  <stop offset="52%" stop-color="#FDE9EF" />
+                  <stop offset="100%" stop-color="#F4C0D1" />
+                </linearGradient>
+                <linearGradient id="lidLeft3D" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#FFF3F6" />
+                  <stop offset="100%" stop-color="#F0B5C7" />
+                </linearGradient>
+                <linearGradient id="lidRight3D" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#EAA5BC" />
+                  <stop offset="100%" stop-color="#CF7695" />
+                </linearGradient>
+                <linearGradient id="ribTop3D" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#F1A0B8" />
+                  <stop offset="50%" stop-color="#DC6D8E" />
+                  <stop offset="100%" stop-color="#C45376" />
+                </linearGradient>
+                <linearGradient id="ribLidLipL" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#D46688" />
+                  <stop offset="45%" stop-color="#EA90AB" />
+                  <stop offset="100%" stop-color="#C25174" />
+                </linearGradient>
+                <linearGradient id="ribLidLipR" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#B94B6F" />
+                  <stop offset="48%" stop-color="#D46A8B" />
+                  <stop offset="100%" stop-color="#A63E60" />
+                </linearGradient>
+                <linearGradient id="bowBackGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#D96A8C" />
+                  <stop offset="100%" stop-color="#B04367" />
+                </linearGradient>
+                <linearGradient id="bowFrontL" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#FFE0E9" />
+                  <stop offset="38%" stop-color="#EE93AE" />
+                  <stop offset="100%" stop-color="#C85579" />
+                </linearGradient>
+                <linearGradient id="bowFrontR" x1="1" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#FFD9E4" />
+                  <stop offset="42%" stop-color="#E4809E" />
+                  <stop offset="100%" stop-color="#BA486B" />
+                </linearGradient>
+                <linearGradient id="bowKnotGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#F5A8BF" />
+                  <stop offset="55%" stop-color="#D15D81" />
+                  <stop offset="100%" stop-color="#A63E60" />
+                </linearGradient>
+                <linearGradient id="goldTrimLid" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#FCE5BC" />
+                  <stop offset="50%" stop-color="#DEAA67" />
+                  <stop offset="100%" stop-color="#F4D196" />
+                </linearGradient>
+              </defs>
+
+              <!-- Đáy nắp: mặt trái -->
+              <polygon
+                points="64,142 160,190 160,216 64,168"
+                fill="url(#lidLeft3D)"
+                stroke="#EEA9BE"
+                stroke-width="1.2"
+                stroke-linejoin="round"
+              />
+              <!-- Đáy nắp: mặt phải -->
+              <polygon
+                points="160,190 256,142 256,168 160,216"
+                fill="url(#lidRight3D)"
+                stroke="#C97290"
+                stroke-width="1.2"
+                stroke-linejoin="round"
+              />
+              <!-- Mặt trên nắp -->
+              <polygon
+                points="160,94 256,142 160,190 64,142"
+                fill="url(#lidTop3D)"
+                stroke="#F2B8C9"
+                stroke-width="1.3"
+                stroke-linejoin="round"
+              />
+
+              <!-- Ruy băng chéo mặt trên (trục nối mặt trái) -->
+              <polygon
+                points="99.5,159.8 195.5,111.8 220.5,124.3 124.5,172.3"
+                fill="url(#ribTop3D)"
+              />
+              <line
+                x1="99.5"
+                y1="159.8"
+                x2="195.5"
+                y2="111.8"
+                stroke="url(#goldTrimLid)"
+                stroke-width="1.5"
+              />
+              <line
+                x1="124.5"
+                y1="172.3"
+                x2="220.5"
+                y2="124.3"
+                stroke="url(#goldTrimLid)"
+                stroke-width="1.5"
+              />
+
+              <!-- Ruy băng chéo mặt trên (trục nối mặt phải) -->
+              <polygon
+                points="124.5,111.8 220.5,159.8 195.5,172.3 99.5,124.3"
+                fill="url(#ribTop3D)"
+              />
+              <line
+                x1="124.5"
+                y1="111.8"
+                x2="220.5"
+                y2="159.8"
+                stroke="url(#goldTrimLid)"
+                stroke-width="1.5"
+              />
+              <line
+                x1="99.5"
+                y1="124.3"
+                x2="195.5"
+                y2="172.3"
+                stroke="url(#goldTrimLid)"
+                stroke-width="1.5"
+              />
+
+              <!-- Ruy băng phủ xuống viền trái của nắp -->
+              <polygon
+                points="99.5,159.8 124.5,172.3 124.5,198.3 99.5,185.8"
+                fill="url(#ribLidLipL)"
+              />
+              <line
+                x1="99.5"
+                y1="159.8"
+                x2="99.5"
+                y2="185.8"
+                stroke="url(#goldTrimLid)"
+                stroke-width="1.5"
+              />
+              <line
+                x1="124.5"
+                y1="172.3"
+                x2="124.5"
+                y2="198.3"
+                stroke="url(#goldTrimLid)"
+                stroke-width="1.5"
+              />
+
+              <!-- Ruy băng phủ xuống viền phải của nắp -->
+              <polygon
+                points="195.5,172.3 220.5,159.8 220.5,185.8 195.5,198.3"
+                fill="url(#ribLidLipR)"
+              />
+              <line
+                x1="195.5"
+                y1="172.3"
+                x2="195.5"
+                y2="198.3"
+                stroke="url(#goldTrimLid)"
+                stroke-width="1.4"
+                opacity="0.9"
+              />
+              <line
+                x1="220.5"
+                y1="159.8"
+                x2="220.5"
+                y2="185.8"
+                stroke="url(#goldTrimLid)"
+                stroke-width="1.4"
+                opacity="0.9"
+              />
+
+              <!-- Viền highlight sống nắp 3D -->
+              <line
+                x1="64"
+                y1="142"
+                x2="160"
+                y2="190"
+                stroke="#FFFFFF"
+                stroke-width="1.8"
+                opacity="0.72"
+              />
+              <line
+                x1="160"
+                y1="190"
+                x2="256"
+                y2="142"
+                stroke="#FFE9F0"
+                stroke-width="1.4"
+                opacity="0.55"
+              />
+              <line
+                x1="160"
+                y1="190"
+                x2="160"
+                y2="216"
+                stroke="#FFF7F9"
+                stroke-width="1.6"
+                opacity="0.65"
+              />
+
+              <!-- Bóng mềm dưới nơ -->
+              <ellipse
+                cx="160"
+                cy="144"
+                rx="50"
+                ry="15"
+                fill="#9E3B5D"
+                opacity="0.18"
+              />
+
+              <!-- Đuôi nơ lụa uốn cong rủ xuống hai bên -->
+              <path
+                d="M150 137 C134 152 110 162 94 166 L108 172 L103 183 C122 175 144 160 156 144 Z"
+                fill="url(#bowBackGrad)"
+                stroke="url(#goldTrimLid)"
+                stroke-width="1.2"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M170 137 C186 152 210 162 226 166 L212 172 L217 183 C198 175 176 160 164 144 Z"
+                fill="url(#bowBackGrad)"
+                stroke="url(#goldTrimLid)"
+                stroke-width="1.2"
+                stroke-linejoin="round"
+              />
+
+              <!-- Lớp vòng nơ phụ phía sau -->
+              <path
+                d="M154 134 C132 90 98 86 104 114 C108 131 132 136 154 136 Z"
+                fill="url(#bowBackGrad)"
+                stroke="#F5D39A"
+                stroke-width="1.1"
+              />
+              <path
+                d="M166 134 C188 90 222 86 216 114 C212 131 188 136 166 136 Z"
+                fill="url(#bowBackGrad)"
+                stroke="#F5D39A"
+                stroke-width="1.1"
+              />
+
+              <!-- Hai vòng nơ lụa lớn bồng bềnh phía trước -->
+              <path
+                d="M156 136 C126 84 68 96 86 134 C96 155 130 150 156 140 Z"
+                fill="url(#bowFrontL)"
+                stroke="#FFF3F6"
+                stroke-width="1.4"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M164 136 C194 84 252 96 234 134 C224 155 190 150 164 140 Z"
+                fill="url(#bowFrontR)"
+                stroke="#FFF3F6"
+                stroke-width="1.4"
+                stroke-linejoin="round"
+              />
+
+              <!-- Nếp gấp tạo độ phồng 3D cho vòng nơ -->
+              <path
+                d="M148 137 C124 112 100 116 103 129 C106 140 126 141 148 137 Z"
+                fill="#9E3B5D"
+                opacity="0.28"
+              />
+              <path
+                d="M172 137 C196 112 220 116 217 129 C214 140 194 141 172 137 Z"
+                fill="#9E3B5D"
+                opacity="0.32"
+              />
+
+              <!-- Ánh lụa bóng mềm trên cánh nơ -->
+              <path
+                d="M98 118 C108 106 128 108 142 120"
+                fill="none"
+                stroke="#FFF8FA"
+                stroke-width="3"
+                stroke-linecap="round"
+                opacity="0.58"
+              />
+              <path
+                d="M222 118 C212 106 192 108 178 120"
+                fill="none"
+                stroke="#FFF8FA"
+                stroke-width="2.6"
+                stroke-linecap="round"
+                opacity="0.48"
+              />
+
+              <!-- Nút thắt lụa trung tâm -->
+              <path
+                d="M146 125 Q160 119 174 125 Q179 138 174 148 Q160 153 146 148 Q141 138 146 125 Z"
+                fill="url(#bowKnotGrad)"
+                stroke="#F5D39A"
+                stroke-width="1.3"
+              />
+              <ellipse
+                cx="156"
+                cy="131"
+                rx="7"
+                ry="3.2"
+                fill="#FFF3F6"
+                opacity="0.55"
+                transform="rotate(-12 156 131)"
+              />
+            </svg>
+
+            <!-- Thẻ tag giấy kem buộc dây vàng đung đưa -->
+            <span class="gift-tag">
+              <span class="gift-tag-string"></span>
+              <span class="gift-tag-card">
+                <span class="gift-tag-eyelet"></span>
+                <span class="gift-tag-label">For</span>
+                <span id="gift-tag-name" class="gift-tag-name">Minh Anh</span>
+              </span>
+            </span>
+          </span>
+        </button>
+
+        <p id="gift-hint" class="gift-hint">
+          Có một món quà bí mật dành riêng cho bạn — chạm để mở
+        </p>
+        <p class="gift-subhint">
+          Em có thể bấm nút "Nhạc" ở dưới để tắt/mở nhạc ♪
+        </p>
+      </div>
+    </section>
+
+    <!-- ==================== MÀN HÌNH 2: TẤM THIỆP LỜI CHÚC ==================== -->
+    <section
+      id="screen-letter"
+      class="screen screen-letter"
+      aria-label="Tấm thiệp lời chúc sinh nhật"
+      aria-hidden="true"
+    >
+      <article class="letter-card">
+        <!-- Dấu sáp trái tim trên đỉnh thiệp -->
+        <div class="wax-seal" aria-hidden="true">
+          <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="32" cy="32" r="28" fill="#CE5E80" />
+            <circle
+              cx="32"
+              cy="32"
+              r="22"
+              fill="none"
+              stroke="#FCE2EA"
+              stroke-width="1.6"
+              opacity="0.72"
+            />
+            <path
+              d="M32 43 C32 43 18 33.8 18 25.5 C18 20.5 22.8 17.8 27.2 20.2 C29.3 21.4 31 23.2 32 25 C33 23.2 34.7 21.4 36.8 20.2 C41.2 17.8 46 20.5 46 25.5 C46 33.8 32 43 32 43 Z"
+              fill="#FFF7F9"
+            />
+          </svg>
+        </div>
+
+        <header class="letter-header">
+          <span id="letter-date" class="date-badge date-badge--soft"
+            >20/12</span
+          >
+          <button id="skip-typewriter-btn" class="btn-ghost" type="button">
+            Hiện toàn bộ
+          </button>
+        </header>
+
+        <h2 id="letter-greeting" class="letter-greeting">Gửi em thương mến,</h2>
+
+        <div id="letter-scroll" class="letter-scroll">
+          <div id="letter-body" class="letter-body" aria-live="polite"></div>
+
+          <footer id="letter-footer" class="letter-footer">
+            <div class="letter-signature">
+              <p id="letter-signoff" class="letter-signoff">
+                Thương em thật nhiều,
+              </p>
+              <p id="letter-sender" class="letter-sender">Người luôn bên em</p>
+            </div>
+
+            <button id="to-celebration-btn" class="btn-primary" type="button">
+              <span id="next-btn-text">Mở điều bất ngờ tiếp theo ✨</span>
+            </button>
+          </footer>
+        </div>
+      </article>
+    </section>
+
+    <!-- ==================== MÀN HÌNH 3: CHÚC MỪNG & MƯA ẢNH ==================== -->
+    <section
+      id="screen-celebration"
+      class="screen screen-celebration"
+      aria-label="Chúc mừng sinh nhật và kỷ niệm"
+      aria-hidden="true"
+    >
+      <!-- 3 lớp mưa ảnh Polaroid tạo chiều sâu -->
+      <div
+        id="photo-rain"
+        class="photo-rain"
+        aria-label="Các bức ảnh kỷ niệm đang rơi"
+      >
+        <div id="rain-layer-far" class="rain-layer rain-layer--far"></div>
+        <div id="rain-layer-mid" class="rain-layer rain-layer--mid"></div>
+        <div id="rain-layer-near" class="rain-layer rain-layer--near"></div>
+      </div>
+
+      <!-- Dòng chữ trung tâm nổi bật -->
+      <div class="celebration-hero">
+        <div class="hero-backdrop">
+          <span id="hero-date" class="date-badge hero-date">20/12</span>
+          <h1 id="hero-title" class="hero-title">Happy Birthday</h1>
+          <p id="hero-subtitle" class="hero-subtitle"></p>
+          <p id="hero-photo-hint" class="hero-photo-hint">
+            Chạm vào bất kỳ bức ảnh nào để ngắm rõ hơn ✨
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== THANH ĐIỀU KHIỂN NỔI GỌN GÀNG ==================== -->
+    <nav
+      id="control-bar"
+      class="control-bar"
+      aria-label="Điều khiển trải nghiệm"
+    >
+      <button
+        id="btn-music"
+        class="ctrl-btn"
+        type="button"
+        aria-label="Bật hoặc tắt nhạc nền"
+        aria-pressed="false"
+        title="Bật / Tắt nhạc"
+      >
+        <span class="music-icon-off" aria-hidden="true">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M9 18V5l12-2v13" />
+            <circle cx="6" cy="18" r="3" />
+            <circle cx="18" cy="16" r="3" />``
+          </svg>
+        </span>
+        <span class="music-eq" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </span>
+        <span class="ctrl-label">Nhạc</span>
+      </button>
+
+      <button
+        id="btn-confetti"
+        class="ctrl-btn is-hidden"
+        type="button"
+        aria-label="Bắn thêm pháo giấy"
+        title="Bắn pháo giấy"
+      >
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M5.8 11.3 2 22l10.7-3.79" />
+          <path d="M4 3h.01M22 8h.01M15 2h.01M22 20h.01" />
+          <path
+            d="m22 2-2.24.75a2.9 2.9 0 0 0-1.96 3.12c.1.86-.57 1.63-1.45 1.63h-.38c-.86 0-1.6.6-1.76 1.44L14 10"
+          />
+          <path
+            d="m22 13-.82-.33c-.86-.34-1.82.2-1.98 1.11c-.11.7-.72 1.22-1.43 1.22H17"
+          />
+          <path
+            d="m11 2 .33.82c.34.86-.2 1.82-1.11 1.98C9.52 4.9 9 5.52 9 6.23V7"
+          />
+          <path
+            d="M11 13c1.93 1.93 2.83 4.17 2 5-.83.83-3.07-.07-5-2-1.93-1.93-2.83-4.17-2-5 .83-.83 3.07.07 5 2Z"
+          />
+        </svg>
+        <span class="ctrl-label">Pháo giấy</span>
+      </button>
+
+      <button
+        id="btn-replay"
+        class="ctrl-btn is-hidden"
+        type="button"
+        aria-label="Xem lại từ đầu"
+        title="Xem lại từ đầu"
+      >
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+          <path d="M3 3v5h5" />
+        </svg>
+        <span class="ctrl-label">Xem lại</span>
+      </button>
+    </nav>
+
+    <!-- ==================== MODAL PHÓNG TO ẢNH POLAROID ==================== -->
+    <div
+      id="photo-modal"
+      class="modal"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Xem ảnh kỷ niệm"
+      hidden
+    >
+      <div id="modal-backdrop" class="modal-backdrop"></div>
+      <figure class="modal-card">
+        <button
+          id="modal-close"
+          class="modal-close"
+          type="button"
+          aria-label="Đóng ảnh"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.2"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
+            <path d="M18 6 6 18M6 6l12 12" />
+          </svg>
+        </button>
+        <div class="modal-photo-frame">
+          <img id="modal-img" src="" alt="Ảnh kỷ niệm" />
+        </div>
+      </figure>
+    </div>
+
+    <!-- File cấu hình cá nhân hóa & script chính (dùng classic script để chạy mượt cả khi mở trực tiếp file://) -->
+    <script src="config.js?v=20261221b"></script>
+    <script src="script.js?v=20261221b"></script>
+  </body>
+</html>
